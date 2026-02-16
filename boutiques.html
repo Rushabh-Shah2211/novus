@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVUS | Boutiques & Allocation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <style>
+        :root {
+            --bg-dark: #030305;
+            --text-light: #f4f4f5;
+            --neon-lime: #ccff00;
+            --neon-magenta: #ff007f;
+            --jewel-emerald: #004d40;
+            --jewel-sapphire: #011222;
+            --font-head: 'Space Grotesk', sans-serif;
+            --font-body: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor */
+        #custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-light);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+            mix-blend-mode: difference;
+        }
+
+        #custom-cursor.hovered {
+            width: 40px;
+            height: 40px;
+            background: rgba(204, 255, 0, 0.1);
+            border-color: var(--neon-lime);
+        }
+
+        /* Navigation */
+        #main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+            transition: transform 0.5s ease;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--neon-lime);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-trigger {
+            color: #fff;
+            cursor: pointer;
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .cart-trigger:hover {
+            border-color: var(--neon-lime);
+            color: var(--neon-lime);
+        }
+
+        /* Header */
+        .page-header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--jewel-sapphire), var(--bg-dark));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-family: var(--font-head);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        /* Boutiques Section */
+        .boutiques-section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            font-family: var(--font-head);
+            letter-spacing: 5px;
+            color: var(--neon-lime);
+        }
+
+        .boutiques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .boutique-card {
+            background: rgba(20, 20, 30, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .boutique-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(204, 255, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .boutique-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-lime);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .boutique-card:hover::before {
+            left: 100%;
+        }
+
+        .boutique-city {
+            font-size: 2rem;
+            font-family: var(--font-head);
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .boutique-address {
+            color: #888;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .boutique-hours {
+            margin-bottom: 30px;
+            padding: 15px 0;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .boutique-hours span {
+            color: var(--neon-lime);
+            font-family: var(--font-head);
+        }
+
+        .boutique-contact {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--neon-lime);
+            color: var(--neon-lime);
+            transform: scale(1.1);
+        }
+
+        .btn-appointment {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--neon-lime);
+            color: var(--neon-lime);
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-appointment:hover {
+            background: var(--neon-lime);
+            color: var(--bg-dark);
+        }
+
+        /* Allocation Section */
+        .allocations-section {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #0a0a0f, #1a1a2a);
+        }
+
+        .allocations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 60px auto 0;
+        }
+
+        .allocation-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .allocation-card:hover {
+            border-color: var(--neon-magenta);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 0, 127, 0.2);
+        }
+
+        .allocation-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.5s ease;
+        }
+
+        .allocation-card:hover .allocation-image {
+            border-color: var(--neon-magenta);
+            transform: scale(1.05);
+        }
+
+        .allocation-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .allocation-series {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .allocation-price {
+            color: var(--neon-lime);
+            font-size: 1.2rem;
+            font-family: var(--font-head);
+            margin-bottom: 15px;
+        }
+
+        .allocation-status {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(204, 255, 0, 0.1);
+            border: 1px solid var(--neon-lime);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            font-family: var(--font-head);
+        }
+
+        .allocation-status.sold-out {
+            background: rgba(255, 0, 127, 0.1);
+            border-color: var(--neon-magenta);
+            color: var(--neon-magenta);
+        }
+
+        .allocation-progress {
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--neon-lime);
+            border-radius: 2px;
+            transition: width 1s ease;
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .btn-allocate {
+            width: 100%;
+            padding: 15px;
+            background: var(--neon-lime);
+            border: none;
+            color: var(--bg-dark);
+            font-family: var(--font-head);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .btn-allocate:hover:not(:disabled) {
+            background: var(--neon-magenta);
+            box-shadow: 0 0 30px var(--neon-magenta);
+        }
+
+        .btn-allocate:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Virtual Consultation */
+        .consultation-section {
+            padding: 100px 5%;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a2a, var(--bg-dark));
+        }
+
+        .consultation-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .consultation-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-family: var(--font-head);
+        }
+
+        .consultation-text {
+            color: #aaa;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .consultation-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature {
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--neon-lime);
+        }
+
+        .feature-title {
+            font-family: var(--font-head);
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .btn-consult {
+            padding: 20px 50px;
+            background: transparent;
+            border: 2px solid var(--neon-lime);
+            color: var(--neon-lime);
+            font-family: var(--font-head);
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-consult:hover {
+            background: var(--neon-lime);
+            color: var(--bg-dark);
+            box-shadow: 0 0 50px var(--neon-lime);
+        }
+
+        /* Cart Sidebar */
+        #cart-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--neon-lime);
+            z-index: 10000;
+            padding: 40px 30px;
+            transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #cart-panel.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cart-header h2 {
+            font-family: var(--font-head);
+            color: var(--neon-lime);
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-cart:hover {
+            color: var(--neon-magenta);
+        }
+
+        #cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .cart-item-info h4 {
+            font-family: var(--font-head);
+            margin-bottom: 5px;
+        }
+
+        .cart-item-info p {
+            color: var(--neon-lime);
+            font-family: var(--font-head);
+        }
+
+        .remove-btn {
+            color: var(--neon-magenta);
+            background: none;
+            border: none;
+            font-family: var(--font-head);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            color: #fff;
+        }
+
+        .cart-footer {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background: var(--neon-lime);
+            border: none;
+            color: var(--bg-dark);
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-checkout:hover {
+            background: var(--neon-magenta);
+            box-shadow: 0 0 30px var(--neon-magenta);
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        #overlay.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 60px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-col h4 {
+            color: #888;
+            margin-bottom: 20px;
+            font-family: var(--font-head);
+            letter-spacing: 2px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--neon-lime);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: var(--font-head);
+        }
+
+        .newsletter-form button {
+            padding: 12px 20px;
+            background: var(--neon-lime);
+            border: none;
+            color: var(--bg-dark);
+            font-family: var(--font-head);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--neon-magenta);
+        }
+
+        @media (max-width: 768px) {
+            #main-nav {
+                padding: 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            #cart-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .consultation-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="custom-cursor"></div>
+
+    <div id="overlay" onclick="toggleCart()"></div>
+
+    <nav id="main-nav">
+        <a href="index.html" class="logo">NOVUS</a>
+        <div class="nav-links">
+            <a href="gallery.html">GALLERY</a>
+            <a href="#boutiques">BOUTIQUES</a>
+            <a href="#allocations">ALLOCATIONS</a>
+            <a href="#consult">CONSULT</a>
+        </div>
+        <div class="cart-trigger" onclick="toggleCart()">
+            FOLIO [<span id="cart-count">0</span>]
+        </div>
+    </nav>
+
+    <div id="cart-panel">
+        <div class="cart-header">
+            <h2>RESERVATION FOLIO</h2>
+            <div class="close-cart" onclick="toggleCart()">✕</div>
+        </div>
+        <div id="cart-items">
+            <p style="color: #666; text-align: center; margin-top: 50px;">Your folio is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>REQUIRED DEPOSIT:</span>
+                <span id="cart-total" style="color: var(--neon-lime);">$0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">SECURE ALLOCATION</button>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <div class="header-particles" id="particles"></div>
+        <div class="header-content">
+            <h1 class="reveal-text">BOUTIQUES & ALLOCATIONS</h1>
+            <p class="reveal">Experience the mechanics of art in person or secure your piece digitally</p>
+        </div>
+    </header>
+
+    <section id="boutiques" class="boutiques-section">
+        <h2 class="section-title reveal">THE SANCTUARIES</h2>
+        <div class="boutiques-grid">
+            <!-- Geneva -->
+            <div class="boutique-card reveal">
+                <h3 class="boutique-city">GENEVA</h3>
+                <p class="boutique-address">Rue du Rhône 42<br>1204 Genève, Switzerland</p>
+                <div class="boutique-hours">
+                    <span>MON-SAT:</span> 10:00 - 19:00<br>
+                    <span>SUN:</span> By appointment only
+                </div>
+                <div class="boutique-contact">
+                    <a href="#" class="contact-item">📞</a>
+                    <a href="#" class="contact-item">📧</a>
+                    <a href="#" class="contact-item">📍</a>
+                </div>
+                <button class="btn-appointment" onclick="bookAppointment('Geneva')">BOOK APPOINTMENT</button>
+            </div>
+
+            <!-- Dubai -->
+            <div class="boutique-card reveal" style="transition-delay: 0.1s;">
+                <h3 class="boutique-city">DUBAI</h3>
+                <p class="boutique-address">The Dubai Mall, Fashion Avenue<br>Downtown Dubai, UAE</p>
+                <div class="boutique-hours">
+                    <span>SUN-WED:</span> 10:00 - 22:00<br>
+                    <span>THU-SAT:</span> 10:00 - 00:00
+                </div>
+                <div class="boutique-contact">
+                    <a href="#" class="contact-item">📞</a>
+                    <a href="#" class="contact-item">📧</a>
+                    <a href="#" class="contact-item">📍</a>
+                </div>
+                <button class="btn-appointment" onclick="bookAppointment('Dubai')">BOOK APPOINTMENT</button>
+            </div>
+
+            <!-- Tokyo -->
+            <div class="boutique-card reveal" style="transition-delay: 0.2s;">
+                <h3 class="boutique-city">TOKYO</h3>
+                <p class="boutique-address">Ginza 6-Chome<br>Chuo City, Tokyo 104-0061</p>
+                <div class="boutique-hours">
+                    <span>MON-SUN:</span> 11:00 - 20:00
+                </div>
+                <div class="boutique-contact">
+                    <a href="#" class="contact-item">📞</a>
+                    <a href="#" class="contact-item">📧</a>
+                    <a href="#" class="contact-item">📍</a>
+                </div>
+                <button class="btn-appointment" onclick="bookAppointment('Tokyo')">BOOK APPOINTMENT</button>
+            </div>
+
+            <!-- New York -->
+            <div class="boutique-card reveal" style="transition-delay: 0.3s;">
+                <h3 class="boutique-city">NEW YORK</h3>
+                <p class="boutique-address">685 Madison Avenue<br>New York, NY 10065</p>
+                <div class="boutique-hours">
+                    <span>MON-SAT:</span> 10:00 - 18:00<br>
+                    <span>SUN:</span> 12:00 - 17:00
+                </div>
+                <div class="boutique-contact">
+                    <a href="#" class="contact-item">📞</a>
+                    <a href="#" class="contact-item">📧</a>
+                    <a href="#" class="contact-item">📍</a>
+                </div>
+                <button class="btn-appointment" onclick="bookAppointment('New York')">BOOK APPOINTMENT</button>
+            </div>
+
+            <!-- London -->
+            <div class="boutique-card reveal" style="transition-delay: 0.4s;">
+                <h3 class="boutique-city">LONDON</h3>
+                <p class="boutique-address">49 Old Bond Street<br>Mayfair, London W1S 4WF</p>
+                <div class="boutique-hours">
+                    <span>MON-SAT:</span> 10:00 - 18:00<br>
+                    <span>SUN:</span> Closed
+                </div>
+                <div class="boutique-contact">
+                    <a href="#" class="contact-item">📞</a>
+                    <a href="#" class="contact-item">📧</a>
+                    <a href="#" class="contact-item">📍</a>
+                </div>
+                <button class="btn-appointment" onclick="bookAppointment('London')">BOOK APPOINTMENT</button>
+            </div>
+
+            <!-- Singapore -->
+            <div class="boutique-card reveal" style="transition-delay: 0.5s;">
+                <h3 class="boutique-city">SINGAPORE</h3>
+                <p class="boutique-address">2 Bayfront Avenue<br>B1-07, The Shoppes at Marina Bay</p>
+                <div class="boutique-hours">
+                    <span>MON-SUN:</span> 11:00 - 21:00
+                </div>
+                <div class="boutique-contact">
+                    <a href="#" class="contact-item">📞</a>
+                    <a href="#" class="contact-item">📧</a>
+                    <a href="#" class="contact-item">📍</a>
+                </div>
+                <button class="btn-appointment" onclick="bookAppointment('Singapore')">BOOK APPOINTMENT</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="allocations" class="allocations-section">
+        <h2 class="section-title reveal">CURRENT ALLOCATIONS</h2>
+        <div class="allocations-grid">
+            <!-- Series 007 -->
+            <div class="allocation-card reveal">
+                <div class="allocation-image">
+                    <img src="https://images.unsplash.com/photo-1614164185128-e4ec85bf1f0c?q=80&w=400&auto=format&fit=crop" alt="Series 007">
+                </div>
+                <h3 class="allocation-series">SERIES 007: CELESTIAL</h3>
+                <p class="allocation-price">DEPOSIT: $25,000</p>
+                <span class="allocation-status">42/50 ALLOCATED</span>
+                <div class="allocation-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 84%"></div>
+                    </div>
+                    <div class="progress-text">8 pieces remaining</div>
+                </div>
+                <button class="btn-allocate" onclick="addToCart('Series 007: CELESTIAL', 25000)">ADD TO FOLIO</button>
+            </div>
+
+            <!-- Series 008 -->
+            <div class="allocation-card reveal" style="transition-delay: 0.1s;">
+                <div class="allocation-image">
+                    <img src="https://images.unsplash.com/photo-1587836171540-c116131f4961?q=80&w=400&auto=format&fit=crop" alt="Series 008">
+                </div>
+                <h3 class="allocation-series">SERIES 008: URBAN CARBON</h3>
+                <p class="allocation-price">DEPOSIT: $12,500</p>
+                <span class="allocation-status">72/100 ALLOCATED</span>
+                <div class="allocation-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 72%"></div>
+                    </div>
+                    <div class="progress-text">28 pieces remaining</div>
+                </div>
+                <button class="btn-allocate" onclick="addToCart('Series 008: URBAN CARBON', 12500)">ADD TO FOLIO</button>
+            </div>
+
+            <!-- Series 009 -->
+            <div class="allocation-card reveal" style="transition-delay: 0.2s;">
+                <div class="allocation-image">
+                    <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=400&auto=format&fit=crop" alt="Series 009">
+                </div>
+                <h3 class="allocation-series">SERIES 009: ALCHEMY</h3>
+                <p class="allocation-price">DEPOSIT: $18,000</p>
+                <span class="allocation-status">35/75 ALLOCATED</span>
+                <div class="allocation-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 47%"></div>
+                    </div>
+                    <div class="progress-text">40 pieces remaining</div>
+                </div>
+                <button class="btn-allocate" onclick="addToCart('Series 009: ALCHEMY', 18000)">ADD TO FOLIO</button>
+            </div>
+
+            <!-- Series 010 (Future) -->
+            <div class="allocation-card reveal" style="transition-delay: 0.3s;">
+                <div class="allocation-image">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(45deg, #333, #666); display: flex; align-items: center; justify-content: center; color: #888; font-size: 2rem;">✦</div>
+                </div>
+                <h3 class="allocation-series">SERIES 010: COSMIC</h3>
+                <p class="allocation-price">TBD</p>
+                <span class="allocation-status">PRIORITY ACCESS</span>
+                <div class="allocation-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">Join waitlist</div>
+                </div>
+                <button class="btn-allocate" onclick="joinWaitlist('010')">JOIN WAITLIST</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="consult" class="consultation-section">
+        <div class="consultation-container">
+            <h2 class="consultation-title reveal">VIRTUAL CONSULTATION</h2>
+            <p class="consultation-text reveal">Speak directly with a NOVUS concierge for personalized assistance with allocations, commissions, or collections.</p>
+            
+            <div class="consultation-features">
+                <div class="feature reveal">
+                    <div class="feature-icon">✦</div>
+                    <h3 class="feature-title">PRIVATE SESSION</h3>
+                    <p class="feature-desc">One-on-one video consultation</p>
+                </div>
+                <div class="feature reveal" style="transition-delay: 0.1s;">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">IMMEDIATE ALLOCATION</h3>
+                    <p class="feature-desc">Secure pieces during consultation</p>
+                </div>
+                <div class="feature reveal" style="transition-delay: 0.2s;">
+                    <div class="feature-icon">⚙️</div>
+                    <h3 class="feature-title">MOVEMENT DEEP DIVE</h3>
+                    <p class="feature-desc">Technical walkthrough with watchmakers</p>
+                </div>
+            </div>
+
+            <button class="btn-consult reveal" onclick="scheduleConsultation()">SCHEDULE CONSULTATION</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <h4>EXPLORE</h4>
+            <a href="gallery.html">Gallery</a>
+            <a href="timeline.html">Timeline</a>
+            <a href="vault.html">The Vault</a>
+            <a href="#">Journal</a>
+        </div>
+        <div class="footer-col">
+            <h4>CONNECT</h4>
+            <a href="#">Instagram</a>
+            <a href="#">Pinterest</a>
+            <a href="#">LinkedIn</a>
+            <a href="mailto:concierge@novus.com">concierge@novus.com</a>
+        </div>
+        <div class="footer-col">
+            <h4>LEGAL</h4>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Allocation Terms</a>
+            <a href="#">Warranty</a>
+        </div>
+        <div class="footer-col">
+            <h4>INSIDER ACCESS</h4>
+            <p style="color: #888; margin-bottom: 15px;">First access to new Series</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="EMAIL ADDRESS" required>
+                <button type="submit">→</button>
+            </form>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('custom-cursor');
+        const interactables = document.querySelectorAll('a, button, .boutique-card, .allocation-card, .cart-trigger, .contact-item, .btn-appointment, .btn-allocate, .btn-consult');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        interactables.forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            item.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        // Particle Background
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float-particle ${Math.random() * 10 + 10}s linear infinite`;
+                particle.style.animationDelay = Math.random() * -20 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Cart Functionality
+        let cart = JSON.parse(localStorage.getItem('novus-cart')) || [];
+
+        function toggleCart() {
+            document.getElementById('cart-panel').classList.toggle('open');
+            const overlay = document.getElementById('overlay');
+            if(overlay.classList.contains('show')) {
+                overlay.classList.remove('show');
+                setTimeout(() => overlay.style.display = 'none', 400);
+            } else {
+                overlay.style.display = 'block';
+                setTimeout(() => overlay.classList.add('show'), 10);
+            }
+        }
+
+        function addToCart(name, price) {
+            const exists = cart.find(item => item.name === name);
+            if (exists) {
+                alert("This series is already in your folio.");
+                return;
+            }
+            cart.push({ name, price });
+            localStorage.setItem('novus-cart', JSON.stringify(cart));
+            updateCartUI();
+            toggleCart();
+            
+            // Animation feedback
+            const btn = event.target;
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => btn.style.transform = 'scale(1)', 200);
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            localStorage.setItem('novus-cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartCount.innerText = cart.length;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="color: #666; text-align: center; margin-top: 50px;">Your folio is empty</p>';
+                cartTotal.innerText = '$0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price.toLocaleString()}</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart('${item.name}')">REMOVE</button>
+                    </div>
+                `;
+            });
+
+            cartItems.innerHTML = html;
+            cartTotal.innerText = '$' + total.toLocaleString();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your folio is empty');
+                return;
+            }
+            alert('Thank you for your allocation request. A concierge will contact you within 24 hours to complete your reservation.');
+            cart = [];
+            localStorage.setItem('novus-cart', JSON.stringify(cart));
+            updateCartUI();
+            toggleCart();
+        }
+
+        function bookAppointment(city) {
+            alert(`Thank you for your interest in our ${city} boutique. A concierge will contact you within 24 hours to confirm your appointment.`);
+        }
+
+        function joinWaitlist(series) {
+            const email = prompt('Enter your email to join the waitlist:');
+            if (email) {
+                alert(`Thank you. You have been added to the Series ${series} waitlist.`);
+            }
+        }
+
+        function scheduleConsultation() {
+            alert('Please select a date and time for your virtual consultation. A confirmation will be sent to your email.');
+        }
+
+        function subscribeNewsletter(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            alert(`Thank you for subscribing with ${email}. You will receive insider access updates.`);
+            e.target.reset();
+        }
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize cart
+        updateCartUI();
+    </script>
+</body>
+</html>
