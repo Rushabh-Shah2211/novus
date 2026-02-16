@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVUS | Series 008: Urban Carbon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/experience.css">
+    <style>
+        /* Urban Carbon Specific Styles */
+        :root {
+            --carbon-black: #1a1a1a;
+            --neon-green: #00ff88;
+            --city-light: #ffaa00;
+            --industrial-gray: #2a2a2a;
+        }
+
+        body {
+            background: var(--carbon-black);
+        }
+
+        .hero-urban {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #000000, #1a1a1a, #2a2a2a);
+        }
+
+        .city-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg);
+            transform-origin: bottom;
+            animation: grid-move 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes grid-move {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100px; }
+        }
+
+        .building-silhouettes {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8)),
+                        repeating-linear-gradient(90deg, 
+                            #1a1a1a 0px, #1a1a1a 30px,
+                            #2a2a2a 30px, #2a2a2a 60px);
+            clip-path: polygon(0% 100%, 0% 30%, 5% 20%, 10% 35%, 15% 15%, 20% 40%, 25% 25%, 30% 45%, 35% 30%, 40% 50%, 45% 35%, 50% 55%, 55% 40%, 60% 60%, 65% 45%, 70% 65%, 75% 50%, 80% 70%, 85% 55%, 90% 75%, 95% 60%, 100% 80%, 100% 100%);
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+        }
+
+        .series-badge {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 8px;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0,255,136,0.5);
+        }
+
+        .urban-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--neon-green);
+            text-shadow: 0 0 30px rgba(0,255,136,0.3);
+            margin-bottom: 20px;
+            letter-spacing: 10px;
+        }
+
+        .urban-subtitle {
+            font-size: 1.2rem;
+            color: #fff;
+            max-width: 600px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .showcase-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .watch-visual {
+            position: relative;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .watch-3d-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: float-urban 6s ease-in-out infinite;
+        }
+
+        @keyframes float-urban {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+
+        .watch-layer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, #333, #111);
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.8),
+                0 0 0 2px rgba(0,255,136,0.3),
+                0 0 30px rgba(0,255,136,0.3);
+            overflow: hidden;
+        }
+
+        .watch-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mix-blend-mode: lighten;
+        }
+
+        .carbon-texture {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(45deg, 
+                rgba(255,255,255,0.02) 0px,
+                rgba(255,255,255,0.02) 2px,
+                transparent 2px,
+                transparent 8px);
+            pointer-events: none;
+        }
+
+        .specs-panel {
+            background: rgba(20,20,20,0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,255,136,0.3);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .specs-panel h2 {
+            font-size: 2rem;
+            color: var(--neon-green);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .specs-list {
+            list-style: none;
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 1.1rem;
+        }
+
+        .specs-list li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #888;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .spec-value {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        /* Movement Explorer */
+        .movement-lab {
+            min-height: 100vh;
+            background: #0a0a0a;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .movement-title {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+        }
+
+        .exploded-diagram {
+            max-width: 800px;
+            margin: 60px auto;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .movement-svg {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(0,255,136,0.3));
+        }
+
+        .part {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .part:hover {
+            filter: drop-shadow(0 0 15px var(--neon-green));
+            transform: scale(1.02);
+        }
+
+        .part-info {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(0,255,136,0.1);
+            border: 1px solid var(--neon-green);
+            border-radius: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .part-info h3 {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .part-info p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* AR Preview */
+        .ar-section {
+            height: 80vh;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .ar-overlay {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            text-align: center;
+        }
+
+        .ar-button {
+            padding: 15px 40px;
+            background: var(--neon-green);
+            border: none;
+            color: #000;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .ar-button:hover {
+            background: #fff;
+            box-shadow: 0 0 50px var(--neon-green);
+            transform: scale(1.05);
+        }
+
+        /* Industrial Details */
+        .industrial-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #111, #1a1a1a);
+        }
+
+        .detail-card {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(0,255,136,0.2);
+            border-radius: 10px;
+            transition: all 0.5s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 20px 40px rgba(0,255,136,0.2);
+        }
+
+        .detail-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+        }
+
+        .detail-title {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .detail-desc {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .showcase-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .industrial-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .urban-title {
+                font-size: clamp(2rem, 6vw, 4rem);
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="gear-container">
+                <div class="gear gear-1"></div>
+                <div class="gear gear-2"></div>
+                <div class="gear gear-3"></div>
+            </div>
+            <div class="loading-text">INITIALIZING URBAN CARBON</div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <a href="index.html" class="logo">NOVUS</a>
+        <div class="nav-links">
+            <a href="gallery.html">GALLERY</a>
+            <a href="#movement">MOVEMENT</a>
+            <a href="#specs">SPECS</a>
+            <a href="boutiques.html">ALLOCATION</a>
+        </div>
+    </nav>
+
+    <section class="hero-urban">
+        <div class="city-grid"></div>
+        <div class="building-silhouettes"></div>
+        <div class="hero-content">
+            <div class="series-badge reveal">SERIES 008</div>
+            <h1 class="urban-title reveal">URBAN<br>CARBON</h1>
+            <p class="urban-subtitle reveal">Forged in the shadows of the metropolis</p>
+            <a href="#showcase" class="btn btn-glass reveal">EXPLORE THE MACHINE</a>
+        </div>
+    </section>
+
+    <section id="showcase" class="product-showcase">
+        <div class="showcase-container">
+            <div class="watch-visual reveal-left">
+                <div class="watch-3d-container" id="watch3d">
+                    <div class="watch-layer">
+                        <img src="https://images.unsplash.com/photo-1587836171540-c116131f4961?q=80&w=800&auto=format&fit=crop" alt="Urban Carbon Front">
+                        <div class="carbon-texture"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="specs-panel reveal-right">
+                <h2>TECHNICAL SPECIFICATIONS</h2>
+                <ul class="specs-list">
+                    <li>
+                        <span class="spec-label">CASE MATERIAL</span>
+                        <span class="spec-value">Forged Carbon Composite</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">DIAMETER</span>
+                        <span class="spec-value">44mm</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">MOVEMENT</span>
+                        <span class="spec-value">Caliber NV-08 Automatic Chronograph</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">POWER RESERVE</span>
+                        <span class="spec-value">48 Hours</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">WATER RESISTANCE</span>
+                        <span class="spec-value">100m</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">CRYSTAL</span>
+                        <span class="spec-value">Sapphire with AR coating</span>
+                    </li>
+                    <li>
+                        <span class="spec-label">STRAP</span>
+                        <span class="spec-value">Black Rubber with Titanium Deployment</span>
+                    </li>
+                </ul>
+                <div style="margin-top: 30px;">
+                    <span class="series-badge">LIMITED: 100 PIECES WORLDWIDE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="movement" class="movement-lab">
+        <h2 class="movement-title reveal">THE MECHANICAL HEART</h2>
+        <p class="reveal" style="color: #888; max-width: 600px; margin: 0 auto;">Explore the Caliber NV-08 chronograph movement</p>
+        
+        <div class="exploded-diagram reveal">
+            <svg class="movement-svg" viewBox="0 0 400 400">
+                <!-- Balance Wheel -->
+                <g id="balance-wheel" class="part" data-part="balance" onclick="showPartInfo('balance')">
+                    <circle cx="200" cy="150" r="40" fill="none" stroke="#00ff88" stroke-width="2"/>
+                    <circle cx="200" cy="150" r="30" fill="none" stroke="#00ff88" stroke-width="1" stroke-dasharray="5,5"/>
+                    <circle cx="200" cy="150" r="10" fill="#00ff88"/>
+                </g>
+                
+                <!-- Mainspring Barrel -->
+                <g id="mainspring" class="part" data-part="mainspring" onclick="showPartInfo('mainspring')">
+                    <circle cx="120" cy="250" r="35" fill="none" stroke="#00ff88" stroke-width="2"/>
+                    <path d="M100 250 L140 250 M120 230 L120 270" stroke="#00ff88" stroke-width="2"/>
+                </g>
+                
+                <!-- Chronograph Bridge -->
+                <g id="chrono-bridge" class="part" data-part="chrono" onclick="showPartInfo('chrono')">
+                    <path d="M250 200 L320 240 L300 300 L230 260 Z" fill="none" stroke="#00ff88" stroke-width="2"/>
+                    <circle cx="275" cy="250" r="5" fill="#00ff88"/>
+                </g>
+                
+                <!-- Escapement -->
+                <g id="escapement" class="part" data-part="escapement" onclick="showPartInfo('escapement')">
+                    <path d="M180 280 L200 310 L220 280" fill="none" stroke="#00ff88" stroke-width="2"/>
+                    <circle cx="200" cy="280" r="8" fill="none" stroke="#00ff88" stroke-width="2"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="part-info" id="part-info">
+            <h3>THE BALANCE WHEEL</h3>
+            <p>Oscillates at 28,800 vibrations per hour. Made from Glucydur for thermal stability and anti-magnetic properties. Adjusted to six positions for optimal accuracy in urban environments.</p>
+        </div>
+    </section>
+
+    <section class="industrial-details">
+        <div class="detail-card reveal">
+            <div class="detail-icon">⚡</div>
+            <h3 class="detail-title">FLYBACK CHRONOGRAPH</h3>
+            <p class="detail-desc">Instant reset function for rapid timing sequences. Inspired by aviation instruments.</p>
+        </div>
+        <div class="detail-card reveal" style="transition-delay: 0.1s;">
+            <div class="detail-icon">🔩</div>
+            <h3 class="detail-title">FORGED CARBON CASE</h3>
+            <p class="detail-desc">Random carbon fiber pattern makes each piece unique. Ultra-lightweight yet incredibly strong.</p>
+        </div>
+        <div class="detail-card reveal" style="transition-delay: 0.2s;">
+            <div class="detail-icon">🌃</div>
+            <h3 class="detail-title">SUPER-LUMINOVA</h3>
+            <p class="detail-desc">Blue emission for optimal legibility in low-light urban environments. Glows for 8+ hours.</p>
+        </div>
+    </section>
+
+    <section class="ar-section" id="ar">
+        <model-viewer 
+            src="assets/urban-carbon.glb"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            camera-controls
+            poster="https://images.unsplash.com/photo-1587836171540-c116131f4961?q=80&w=800&auto=format&fit=crop"
+            shadow-intensity="1"
+            environment-image="neutral"
+            auto-rotate
+            style="width: 100%; height: 100%;">
+            <div class="ar-overlay" slot="ar-button">
+                <button class="ar-button">VIEW IN YOUR SPACE</button>
+            </div>
+        </model-viewer>
+    </section>
+
+    <section id="specs" style="padding: 100px 20px; text-align: center; background: #0a0a0a;">
+        <h2 class="urban-title" style="font-size: 2.5rem;">ALLOCATION STATUS</h2>
+        <div style="max-width: 400px; margin: 40px auto;">
+            <div style="background: rgba(0,255,136,0.1); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                <div style="font-size: 3rem; color: var(--neon-green);">72</div>
+                <div style="color: #888;">PIECES AVAILABLE</div>
+            </div>
+            <a href="boutiques.html" class="btn btn-solid" style="background: var(--neon-green); color: #000;">SECURE ALLOCATION</a>
+        </div>
+    </section>
+
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/experience.js"></script>
+    <script>
+        function showPartInfo(part) {
+            const info = document.getElementById('part-info');
+            const descriptions = {
+                balance: {
+                    title: 'BALANCE WHEEL',
+                    desc: 'Variable inertia balance with gold regulation screws. Oscillates at 28,800 vph. Features Breguet overcoil for isochronism.'
+                },
+                mainspring: {
+                    title: 'MAINSPRING BARREL',
+                    desc: 'Dual-barrel system providing 48 hours of chronometer-grade accuracy. Made from Nivaflex alloy for consistent torque.'
+                },
+                chrono: {
+                    title: 'CHRONOGRAPH BRIDGE',
+                    desc: 'Column-wheel chronograph with vertical clutch. Hand-finished with Côtes de Genève and chamfered edges.'
+                },
+                escapement: {
+                    title: 'ESCAPEMENT',
+                    desc: 'Swiss lever escapement with silicon pallets. Optimized for shock resistance in active urban environments.'
+                }
+            };
+            
+            info.innerHTML = `
+                <h3>THE ${descriptions[part].title}</h3>
+                <p>${descriptions[part].desc}</p>
+            `;
+            
+            if (window.NovusAudio) {
+                window.NovusAudio.playClick();
+            }
+        }
+
+        // Set urban ambience
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (window.NovusAudio) {
+                    window.NovusAudio.setAmbience('urban');
+                }
+            }, 3000);
+        });
+
+        // Parallax effect on city grid
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const grid = document.querySelector('.city-grid');
+            if (grid) {
+                grid.style.transform = `perspective(500px) rotateX(60deg) translateY(${scrolled * 0.2}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

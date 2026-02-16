@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVUS | The Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <style>
+        .vault-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #0a0a0f, #000);
+            padding: 20px;
+        }
+
+        .vault-door {
+            width: 400px;
+            height: 600px;
+            background: linear-gradient(135deg, #333, #111);
+            border: 3px solid var(--neon-lime);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s var(--transition-bounce);
+            box-shadow: 0 0 50px rgba(204, 255, 0, 0.3);
+            margin-bottom: 40px;
+        }
+
+        .vault-door:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 80px rgba(255, 0, 127, 0.5);
+            border-color: var(--neon-magenta);
+        }
+
+        .door-panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, #222, #444);
+            border-right: 2px solid var(--neon-lime);
+            transition: transform 1.5s var(--transition-smooth);
+        }
+
+        .door-panel.right {
+            left: 50%;
+            border-right: none;
+            border-left: 2px solid var(--neon-lime);
+        }
+
+        .vault-door.open .door-panel.left {
+            transform: translateX(-100%);
+        }
+
+        .vault-door.open .door-panel.right {
+            transform: translateX(100%);
+        }
+
+        .door-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffaa00, #ff5500);
+            border: 3px solid #fff;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .vault-door.open .door-handle {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .vault-content {
+            max-width: 1200px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s var(--transition-smooth);
+            pointer-events: none;
+        }
+
+        .vault-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .biometric-scanner {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(204,255,0,0.2), transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: var(--neon-lime);
+            position: absolute;
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .vault-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .vault-item {
+            background: rgba(20,20,30,0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vault-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(204,255,0,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .vault-item:hover::before {
+            left: 100%;
+        }
+
+        .vault-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-lime);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .item-prototype {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--neon-magenta), var(--neon-lime));
+            filter: blur(20px);
+            opacity: 0.5;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+        }
+
+        .vault-item:hover .item-prototype {
+            filter: blur(15px);
+            opacity: 0.8;
+        }
+
+        .item-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--neon-lime);
+        }
+
+        .item-specs {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .item-status {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(204,255,0,0.1);
+            border: 1px solid var(--neon-lime);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--neon-lime);
+        }
+
+        .access-code {
+            font-family: monospace;
+            font-size: 2rem;
+            letter-spacing: 10px;
+            color: var(--neon-magenta);
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .vault-door {
+                width: 300px;
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="gear-container">
+                <div class="gear gear-1"></div>
+                <div class="gear gear-2"></div>
+                <div class="gear gear-3"></div>
+            </div>
+            <div class="loading-text">ACCESSING THE VAULT</div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <a href="index.html" class="logo">NOVUS</a>
+        <div class="nav-links">
+            <a href="gallery.html">GALLERY</a>
+            <a href="boutiques.html">BOUTIQUES</a>
+            <a href="timeline.html">TIMELINE</a>
+        </div>
+    </nav>
+
+    <div class="vault-container">
+        <div class="vault-door" id="vault-door" onclick="openVault()">
+            <div class="door-panel left"></div>
+            <div class="door-panel right"></div>
+            <div class="door-handle">
+                <span>✦</span>
+            </div>
+        </div>
+
+        <div class="vault-content" id="vault-content">
+            <h1 class="liquid-metal" style="text-align: center; font-size: 3rem;">ARCHITECT'S VAULT</h1>
+            <p style="text-align: center; color: #888; margin-bottom: 40px;">Early access to unreleased series for VIP collectors.</p>
+
+            <div class="biometric-scanner" id="scanner">
+                <div class="scan-line"></div>
+                <div style="text-align: center;">
+                    <div style="font-size: 1.2rem; margin-bottom: 10px;">PALM SCAN</div>
+                    <div style="font-size: 0.8rem; color: #888;">Place your hand to verify</div>
+                </div>
+            </div>
+
+            <div class="access-code" id="access-code">•••• •••• ••••</div>
+
+            <div class="vault-grid">
+                <div class="vault-item">
+                    <div class="item-prototype"></div>
+                    <h3 class="item-title">SERIES 010 • COSMIC</h3>
+                    <p class="item-specs">Meteorite dial • 50 pieces • Tourbillon</p>
+                    <span class="item-status">PRE-PRODUCTION</span>
+                </div>
+
+                <div class="vault-item">
+                    <div class="item-prototype" style="background: linear-gradient(45deg, #00ffaa, #00aaff);"></div>
+                    <h3 class="item-title">SERIES 011 • DEEP SEA</h3>
+                    <p class="item-specs">Titanium case • 1000m WR • Helium valve</p>
+                    <span class="item-status">PROTOTYPING</span>
+                </div>
+
+                <div class="vault-item">
+                    <div class="item-prototype" style="background: linear-gradient(45deg, #ffaa00, #ff5500);"></div>
+                    <h3 class="item-title">SERIES 012 • PYRO</h3>
+                    <p class="item-specs">Forged carbon • Ceramic bezel • Skeleton</p>
+                    <span class="item-status">DESIGN PHASE</span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <button class="btn btn-solid" onclick="requestAccess()">REQUEST EARLY ACCESS</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/core.js"></script>
+    <script src="js/audio.js"></script>
+    <script>
+        let vaultOpen = false;
+
+        function openVault() {
+            const door = document.getElementById('vault-door');
+            const content = document.getElementById('vault-content');
+            
+            door.classList.add('open');
+            
+            // Start scanning animation
+            setTimeout(() => {
+                content.classList.add('visible');
+                startBiometricScan();
+                if (window.NovusAudio) {
+                    window.NovusAudio.playTransition();
+                    window.NovusAudio.setAmbience('celestial'); // Mysterious ambience
+                }
+            }, 1500);
+        }
+
+        function startBiometricScan() {
+            const scanner = document.getElementById('scanner');
+            const accessCode = document.getElementById('access-code');
+            
+            // Simulate scanning
+            setTimeout(() => {
+                scanner.style.animation = 'none';
+                scanner.style.background = 'radial-gradient(circle, rgba(0,255,0,0.3), transparent 70%)';
+                
+                // Generate random access code
+                const code = Math.random().toString(36).substring(2, 6).toUpperCase() + 
+                            ' • ' + 
+                            Math.random().toString(36).substring(2, 6).toUpperCase();
+                accessCode.textContent = code;
+                accessCode.style.color = 'var(--neon-lime)';
+                
+                if (window.NovusAudio) {
+                    window.NovusAudio.playClick();
+                }
+            }, 3000);
+        }
+
+        function requestAccess() {
+            alert('Your request for early access has been submitted. A concierge will contact you within 24 hours.');
+            if (window.NovusAudio) {
+                window.NovusAudio.playClick();
+            }
+        }
+
+        // Override cursor for this page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add vault-specific ambient audio
+            setInterval(() => {
+                if (vaultOpen && window.NovusAudio) {
+                    // Random vault sounds
+                    if (Math.random() > 0.8) {
+                        window.NovusAudio.playHover(200);
+                    }
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

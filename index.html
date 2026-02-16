@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVUS | Enter the Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #030305;
+            color: #f4f4f5;
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .entry-container {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a1a2e, #030305);
+            overflow: hidden;
+        }
+
+        .particle-field {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ccff00;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float-particle 20s linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .entry-logo {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 40px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .entry-logo svg {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 0 30px rgba(204, 255, 0, 0.5));
+        }
+
+        .entry-title {
+            position: relative;
+            z-index: 2;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 20px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+            text-align: center;
+        }
+
+        .entry-subtitle {
+            position: relative;
+            z-index: 2;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            color: #888;
+            margin-bottom: 60px;
+            animation: fadeInUp 1.5s ease-out 0.6s both;
+            text-align: center;
+        }
+
+        .enter-button {
+            position: relative;
+            z-index: 2;
+            padding: 20px 60px;
+            background: transparent;
+            border: 2px solid #ccff00;
+            color: #ccff00;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            animation: fadeInUp 1.5s ease-out 0.9s both;
+            display: inline-block;
+        }
+
+        .enter-button:hover {
+            background: #ccff00;
+            color: #030305;
+            box-shadow: 0 0 50px #ccff00;
+            transform: scale(1.05);
+        }
+
+        .enter-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .enter-button:hover::before {
+            left: 100%;
+        }
+
+        .bottom-text {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: #444;
+            z-index: 2;
+            animation: fadeIn 2s ease-out 1.5s both;
+        }
+
+        .watch-silhouette {
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(204,255,0,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+            animation: pulse-slow 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .gear-icon {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 50px;
+            height: 50px;
+            border: 2px dashed #ff007f;
+            border-radius: 50%;
+            animation: spin 10s linear infinite;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        .gear-icon-2 {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            border: 2px dashed #ccff00;
+            border-radius: 50%;
+            animation: spin-reverse 15s linear infinite;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spin-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @media (max-width: 768px) {
+            .entry-title {
+                font-size: clamp(1.5rem, 6vw, 3rem);
+                letter-spacing: 10px;
+            }
+            .enter-button {
+                padding: 15px 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="entry-container">
+        <!-- Particle Background -->
+        <div class="particle-field" id="particle-field"></div>
+        
+        <!-- Decorative Gears -->
+        <div class="gear-icon"></div>
+        <div class="gear-icon-2"></div>
+        
+        <!-- Watch Silhouette -->
+        <div class="watch-silhouette"></div>
+        
+        <!-- Main Content -->
+        <div class="entry-logo">
+            <svg viewBox="0 0 200 100">
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" 
+                      fill="none" stroke="#ccff00" stroke-width="2" 
+                      font-family="Space Grotesk" font-size="40" letter-spacing="10">
+                    NOVUS
+                </text>
+            </svg>
+        </div>
+        
+        <h1 class="entry-title">TIME<br>RE-IMAGINED</h1>
+        <p class="entry-subtitle">WEARABLE ART FOR THE FEW</p>
+        
+        <a href="gallery.html" class="enter-button" id="enter-btn">ENTER</a>
+        
+        <div class="bottom-text">
+            ✦ COLLECTORS' EDITION TIMEPIECES ✦
+        </div>
+    </div>
+
+    <script>
+        // Create particle background
+        const particleField = document.getElementById('particle-field');
+        const particleCount = 100;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Random properties
+            const size = Math.random() * 3 + 1;
+            const duration = Math.random() * 20 + 10;
+            const delay = Math.random() * -20;
+            const left = Math.random() * 100;
+            const color = Math.random() > 0.5 ? '#ccff00' : '#ff007f';
+            
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.background = color;
+            particle.style.left = left + '%';
+            particle.style.animationDuration = duration + 's';
+            particle.style.animationDelay = delay + 's';
+            
+            particleField.appendChild(particle);
+        }
+
+        // Add hover sound effect (optional - requires user interaction first)
+        document.getElementById('enter-btn').addEventListener('mouseenter', () => {
+            // Create subtle haptic feedback through sound if AudioContext is enabled
+            if (window.NovusAudio) {
+                window.NovusAudio.playHover();
+            }
+        });
+
+        // Preload next page
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const link = document.createElement('link');
+                link.rel = 'prefetch';
+                link.href = 'gallery.html';
+                document.head.appendChild(link);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

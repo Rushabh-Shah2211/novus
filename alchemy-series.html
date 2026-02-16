@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVUS | Series 009: Alchemy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/experience.css">
+    <style>
+        /* Alchemy Specific Styles */
+        :root {
+            --liquid-gold: #ffd700;
+            --molten-copper: #b87333;
+            --alchemy-purple: #6a0dad;
+            --philosopher-stone: #ff0066;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0b2e, #2d1b3c, #1a0b2e);
+            animation: alchemy-bg 20s ease infinite;
+        }
+
+        @keyframes alchemy-bg {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+        }
+
+        .hero-alchemy {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .liquid-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .liquid-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,215,0,0.3), transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(106,13,173,0.3), transparent 50%),
+                        radial-gradient(circle at 50% 70%, rgba(255,0,102,0.3), transparent 50%);
+            filter: blur(40px);
+            animation: liquid-flow 15s ease infinite;
+            mix-blend-mode: screen;
+        }
+
+        .liquid-layer:nth-child(2) {
+            animation-delay: -5s;
+            filter: blur(60px);
+        }
+
+        .liquid-layer:nth-child(3) {
+            animation-delay: -10s;
+            filter: blur(80px);
+        }
+
+        @keyframes liquid-flow {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(5%, 5%) scale(1.1); }
+            66% { transform: translate(-5%, -5%) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+        }
+
+        .series-element {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 10px;
+            color: var(--liquid-gold);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .alchemy-title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, 
+                var(--liquid-gold), 
+                var(--molten-copper), 
+                var(--alchemy-purple), 
+                var(--philosopher-stone));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 30px rgba(255,215,0,0.3));
+        }
+
+        .alchemy-subtitle {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Liquid Watch Display */
+        .liquid-showcase {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .liquid-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .liquid-watch {
+            position: relative;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mercury-effect {
+            position: absolute;
+            width: 400px;
+            height: 500px;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(255,215,0,0.8), 
+                rgba(106,13,173,0.6), 
+                rgba(255,0,102,0.4));
+            border-radius: 50%;
+            filter: blur(30px);
+            animation: mercury-pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes mercury-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 0.9; }
+        }
+
+        .watch-floating {
+            position: relative;
+            z-index: 2;
+            width: 350px;
+            height: 450px;
+            background: linear-gradient(135deg, rgba

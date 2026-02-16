@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVUS | Collectors' Timeline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <style>
+        .timeline-container {
+            padding: 150px 20px 100px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, var(--bg-dark), #0a0a1a);
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .timeline-header h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 20px;
+        }
+
+        .timeline-header p {
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .timeline-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .era-filter {
+            padding: 10px 25px;
+            background: transparent;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .era-filter:hover,
+        .era-filter.active {
+            border-color: var(--neon-lime);
+            color: var(--neon-lime);
+            transform: translateY(-2px);
+        }
+
+        .timeline-track {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline-track::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                transparent,
+                var(--neon-lime),
+                var(--neon-magenta),
+                var(--neon-lime),
+                transparent);
+            animation: timeline-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes timeline-glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .timeline-era {
+            position: relative;
+            margin-bottom: 100px;
+        }
+
+        .era-marker {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 3px solid var(--neon-lime);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-head);
+            font-weight: 700;
+            color: var(--neon-lime);
+            z-index: 2;
+            box-shadow: 0 0 30px rgba(204,255,0,0.5);
+        }
+
+        .era-content {
+            position: relative;
+            width: 50%;
+            padding: 30px;
+            background: rgba(20,20,30,0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+            border-radius: 10px;
+            transition: all 0.5s ease;
+        }
+
+        .era-content:hover {
+            transform: scale(1.02);
+            border-color: var(--neon-magenta);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .era-content.left {
+            left: 0;
+            margin-right: 55%;
+        }
+
+        .era-content.right {
+            left: 50%;
+            margin-left: 5%;
+        }
+
+        .era-year {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            color: var(--neon-magenta);
+            margin-bottom: 10px;
+        }
+
+        .era-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .era-description {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .era-watch {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #222, #333);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .era-watch img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: opacity 0.5s ease;
+        }
+
+        .era-watch:hover img {
+            opacity: 1;
+        }
+
+        .watch-silhouette {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: rgba(255,255,255,0.2);
+        }
+
+        .era-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .era-stat {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .era-stat span {
+            color: var(--neon-lime);
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        .future-era {
+            background: linear-gradient(135deg, rgba(204,255,0,0.1), rgba(255,0,127,0.1));
+            border-style: dashed;
+        }
+
+        .future-era .era-title {
+            color: var(--neon-lime);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-track::before {
+                left: 30px;
+            }
+
+            .era-marker {
+                left: 30px;
+            }
+
+            .era-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="gear-container">
+                <div class="gear gear-1"></div>
+                <div class="gear gear-2"></div>
+                <div class="gear gear-3"></div>
+            </div>
+            <div class="loading-text">LOADING TIMELINE</div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <a href="index.html" class="logo">NOVUS</a>
+        <div class="nav-links">
+            <a href="gallery.html">GALLERY</a>
+            <a href="boutiques.html">BOUTIQUES</a>
+            <a href="vault.html">THE VAULT</a>
+        </div>
+    </nav>
+
+    <div class="timeline-container">
+        <div class="timeline-header reveal">
+            <h1 class="liquid-metal">COLLECTORS' TIMELINE</h1>
+            <p>Explore the evolution of NOVUS through our series releases and future visions.</p>
+        </div>
+
+        <div class="timeline-controls reveal">
+            <button class="era-filter active" onclick="filterEra('all')">ALL ERAS</button>
+            <button class="era-filter" onclick="filterEra('past')">PAST SERIES</button>
+            <button class="era-filter" onclick="filterEra('current')">CURRENT</button>
+            <button class="era-filter" onclick="filterEra('future')">FUTURE</button>
+        </div>
+
+        <div class="timeline-track" id="timeline-track">
+            <!-- Series 001: Foundation -->
+            <div class="timeline-era past" data-era="past">
+                <div class="era-marker">001</div>
+                <div class="era-content left">
+                    <div class="era-year">2024 • Q1</div>
+                    <h2 class="era-title">SERIES 001: FOUNDATION</h2>
+                    <p class="era-description">The inaugural series that established the NOVUS design language. Stainless steel cases with exposed balance wheels and hand-finished movements.</p>
+                    <div class="era-watch">
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=800&auto=format&fit=crop" alt="Foundation">
+                    </div>
+                    <div class="era-stats">
+                        <div class="era-stat"><span>100</span> PIECES</div>
+                        <div class="era-stat"><span>42h</span> POWER</div>
+                        <div class="era-stat"><span>⚙️</span> AUTOMATIC</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Series 007: Celestial -->
+            <div class="timeline-era current" data-era="current">
+                <div class="era-marker">007</div>
+                <div class="era-content right">
+                    <div class="era-year">2024 • Q3</div>
+                    <h2 class="era-title">SERIES 007: CELESTIAL</h2>
+                    <p class="era-description">Meteorite dials meet astronomical complications. Each piece contains a fragment of the Campo del Cielo meteorite.</p>
+                    <div class="era-watch">
+                        <img src="https://images.unsplash.com/photo-1614164185128-e4ec85bf1f0c?q=80&w=800&auto=format&fit=crop" alt="Celestial">
+                    </div>
+                    <div class="era-stats">
+                        <div class="era-stat"><span>50</span> PIECES</div>
+                        <div class="era-stat"><span>72h</span> POWER</div>
+                        <div class="era-stat"><span>✦</span> TOURBILLON</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Series 008: Urban Carbon -->
+            <div class="timeline-era current" data-era="current">
+                <div class="era-marker">008</div>
+                <div class="era-content left">
+                    <div class="era-year">2024 • Q4</div>
+                    <h2 class="era-title">SERIES 008: URBAN CARBON</h2>
+                    <p class="era-description">Forged carbon cases inspired by city architecture. Integrated chronograph with flyback function.</p>
+                    <div class="era-watch">
+                        <img src="https://images.unsplash.com/photo-1587836171540-c116131f4961?q=80&w=800&auto=format&fit=crop" alt="Urban Carbon">
+                    </div>
+                    <div class="era-stats">
+                        <div class="era-stat"><span>100</span> PIECES</div>
+                        <div class="era-stat"><span>48h</span> POWER</div>
+                        <div class="era-stat"><span>⚡</span> CHRONO</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Series 009: Alchemy -->
+            <div class="timeline-era current" data-era="current">
+                <div class="era-marker">009</div>
+                <div class="era-content right">
+                    <div class="era-year">2025 • Q1</div>
+                    <h2 class="era-title">SERIES 009: ALCHEMY</h2>
+                    <p class="era-description">Skeletonized movement with rose gold bridges. Liquid metal dial with color-shifting properties.</p>
+                    <div class="era-watch">
+                        <img src="https://images.unsplash.com/photo-1549439602-43ebca2327af?q=80&w=800&auto=format&fit=crop" alt="Alchemy">
+                    </div>
+                    <div class="era-stats">
+                        <div class="era-stat"><span>75</span> PIECES</div>
+                        <div class="era-stat"><span>60h</span> POWER</div>
+                        <div class="era-stat"><span>⚱️</span> SKELETON</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Series 010: Cosmic (Future) -->
+            <div class="timeline-era future" data-era="future">
+                <div class="era-marker">010</div>
+                <div class="era-content left future-era">
+                    <div class="era-year">2025 • Q3</div>
+                    <h2 class="era-title">SERIES 010: COSMIC</h2>
+                    <p class="era-description">Dual timezone with orbital indicator. Meteorite sub-dials and aventurine glass.</p>
+                    <div class="era-watch">
+                        <div class="watch-silhouette">✦ ✦ ✦</div>
+                    </div>
+                    <div class="era-stats">
+                        <div class="era-stat"><span>TBD</span> PIECES</div>
+                        <div class="era-stat"><span>80h</span> POWER</div>
+                        <div class="era-stat"><span>🌌</span> GMT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Series 011: Deep Sea (Future) -->
+            <div class="timeline-era future" data-era="future">
+                <div class="era-marker">011</div>
+                <div class="era-content right future-era">
+                    <div class="era-year">2025 • Q4</div>
+                    <h2 class="era-title">SERIES 011: DEEP SEA</h2>
+                    <p class="era-description">Professional dive watch with helium escape valve. 1000m water resistance.</p>
+                    <div class="era-watch">
+                        <div class="watch-silhouette">🌊 🌊 🌊</div>
+                    </div>
+                    <div class="era-stats">
+                        <div class="era-stat"><span>TBD</span> PIECES</div>
+                        <div class="era-stat"><span>60h</span> POWER</div>
+                        <div class="era-stat"><span>⚓</span> DIVER</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/core.js"></script>
+    <script src="js/audio.js"></script>
+    <script>
+        function filterEra(era) {
+            // Update active filter
+            document.querySelectorAll('.era-filter').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter timeline items
+            const items = document.querySelectorAll('.timeline-era');
+            items.forEach(item => {
+                if (era === 'all' || item.dataset.era === era) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            if (window.NovusAudio) {
+                window.NovusAudio.playClick();
+            }
+        }
+
+        // Add parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.era-content').forEach((el, index) => {
+                const speed = 0.1 + (index * 0.02);
+                const yPos = -(scrolled * speed);
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Initialize timeline with audio for each era
+        document.addEventListener('DOMContentLoaded', () => {
+            const eras = document.querySelectorAll('.timeline-era');
+            eras.forEach((era, index) => {
+                era.addEventListener('mouseenter', () => {
+                    if (window.NovusAudio) {
+                        window.NovusAudio.playHover(400 + (index * 50));
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

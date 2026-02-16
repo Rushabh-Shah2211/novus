@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVUS | The Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <style>
+        /* Additional gallery-specific styles */
+        #hero {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.6;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-style: italic;
+            color: #ccc;
+        }
+
+        /* Series Cards */
+        .series-showcase {
+            position: relative;
+        }
+
+        .series-card {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.8s var(--transition-smooth);
+        }
+
+        .series-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .series-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            transition: transform 10s var(--transition-smooth);
+        }
+
+        .series-card:hover .series-bg {
+            transform: scale(1.1);
+        }
+
+        .series-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .series-number {
+            font-family: var(--font-head);
+            font-size: 1rem;
+            letter-spacing: 8px;
+            color: var(--neon-lime);
+            margin-bottom: 20px;
+        }
+
+        .series-title {
+            font-size: clamp(2rem, 5vw, 5rem);
+            margin-bottom: 20px;
+        }
+
+        .series-tagline {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #ccc;
+            font-style: italic;
+        }
+
+        .series-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            color: var(--neon-magenta);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+        }
+
+        /* Philosophy Section */
+        #philosophy {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--jewel-sapphire), var(--jewel-amethyst));
+        }
+
+        .philosophy-container {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .philosophy-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--neon-lime);
+        }
+
+        .philosophy-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .philosophy-image {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .philosophy-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .philosophy-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* Drops Section */
+        #drops {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(circle at center, #1a1a2e, var(--bg-dark));
+        }
+
+        .countdown-container {
+            margin: 60px 0;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .countdown-item {
+            min-width: 120px;
+        }
+
+        .countdown-value {
+            font-family: var(--font-head);
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--neon-lime);
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #888;
+        }
+
+        .sneak-peek-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .sneak-card {
+            padding: 40px;
+            background: rgba(20,20,30,0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.5s ease;
+        }
+
+        .sneak-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-lime);
+        }
+
+        .sneak-blur {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, var(--neon-magenta), var(--neon-lime));
+            filter: blur(20px);
+            opacity: 0.5;
+            transition: all 0.5s ease;
+        }
+
+        .sneak-card:hover .sneak-blur {
+            filter: blur(15px);
+            opacity: 0.8;
+        }
+
+        .sneak-label {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .sneak-date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Floating Concierge */
+        #concierge {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .concierge-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--neon-lime);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s var(--transition-bounce);
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.5);
+        }
+
+        .concierge-button:hover {
+            transform: scale(1.1) rotate(360deg);
+            background: var(--neon-magenta);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.7);
+        }
+
+        .concierge-button span {
+            font-size: 2rem;
+        }
+
+        .concierge-panel {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 320px;
+            background: rgba(10,10,15,0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--neon-lime);
+            border-radius: 10px;
+            padding: 20px;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: transform 0.5s var(--transition-bounce);
+        }
+
+        .concierge-panel.active {
+            transform: scale(1);
+        }
+
+        .concierge-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .concierge-header h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--neon-lime);
+        }
+
+        .concierge-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .concierge-option {
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #333;
+            border-radius: 5px;
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .concierge-option:hover {
+            background: rgba(204,255,0,0.1);
+            border-color: var(--neon-lime);
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            .philosophy-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .sneak-peek-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .series-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="gear-container">
+                <div class="gear gear-1"></div>
+                <div class="gear gear-2"></div>
+                <div class="gear gear-3"></div>
+            </div>
+            <div class="loading-text">ENTERING THE GALLERY</div>
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <a href="index.html" class="logo">NOVUS</a>
+        <div class="nav-links">
+            <a href="#hero">HORIZON</a>
+            <a href="#series">SERIES</a>
+            <a href="#philosophy">PHILOSOPHY</a>
+            <a href="boutiques.html">BOUTIQUES</a>
+            <a href="timeline.html">TIMELINE</a>
+        </div>
+    </nav>
+
+    <div id="concierge">
+        <div class="concierge-button" onclick="toggleConcierge()">
+            <span>✦</span>
+        </div>
+        <div class="concierge-panel" id="concierge-panel">
+            <div class="concierge-header">
+                <h3>THE CONCIERGE</h3>
+                <p style="color: #888; font-size: 0.8rem;">How may we assist your collection?</p>
+            </div>
+            <div class="concierge-options">
+                <button class="concierge-option" onclick="handleConcierge('allocation')">
+                    ⚡ Check Allocation Status
+                </button>
+                <button class="concierge-option" onclick="handleConcierge('boutique')">
+                    📍 Find a Boutique
+                </button>
+                <button class="concierge-option" onclick="handleConcierge('commission')">
+                    ✦ Commission Inquiry
+                </button>
+                <button class="concierge-option" onclick="handleConcierge('care')">
+                    ⚙️ Care Instructions
+                </button>
+                <button class="concierge-option" onclick="handleConcierge('vault')">
+                    🔐 Access The Vault
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section id="hero" class="parallax" data-speed="0.3">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="https://cdn.pixabay.com/video/2016/09/21/5361-182872365_large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay aurora-bg"></div>
+        <div class="hero-content reveal">
+            <h1 class="liquid-metal">TIME, RE-IMAGINED.<br>A STATEMENT OF SELF.</h1>
+            <p class="reveal" style="transition-delay: 0.2s;">We do not tell time. We punctuate it. Discover the latest series of exquisite, limited-edition timepieces designed for those who refuse to blend in.</p>
+            <a href="#series" class="btn btn-solid reveal" style="transition-delay: 0.4s;">ENTER THE COLLECTION</a>
+        </div>
+    </section>
+
+    <section id="series" class="series-showcase">
+        <!-- Series 007: Celestial -->
+        <div class="series-card" id="celestial" data-series="007" onclick="enterSeries('celestial')">
+            <img class="series-bg" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920&auto=format&fit=crop" alt="Celestial">
+            <div class="series-content reveal">
+                <div class="series-number">SERIES 007</div>
+                <h2 class="series-title liquid-metal">CELESTIAL</h2>
+                <p class="series-tagline">Where meteorite meets mechanics.</p>
+                <div class="series-stats">
+                    <div class="stat">
+                        <div class="stat-value">50</div>
+                        <div class="stat-label">PIECES</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">72h</div>
+                        <div class="stat-label">POWER</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">✦</div>
+                        <div class="stat-label">TOURBILLON</div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <a href="celestial-series.html" class="btn btn-glass">DISCOVER SERIES</a>
+                    <button class="btn btn-solid" onclick="event.stopPropagation(); addToFolio('007')">RESERVE ALLOCATION</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Series 008: Urban Carbon -->
+        <div class="series-card" id="urban" data-series="008" onclick="enterSeries('urban')">
+            <img class="series-bg" src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=1920&auto=format&fit=crop" alt="Urban Carbon">
+            <div class="series-content reveal">
+                <div class="series-number">SERIES 008</div>
+                <h2 class="series-title">URBAN CARBON</h2>
+                <p class="series-tagline">Forged in the shadows of the metropolis.</p>
+                <div class="series-stats">
+                    <div class="stat">
+                        <div class="stat-value">100</div>
+                        <div class="stat-label">PIECES</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">48h</div>
+                        <div class="stat-label">POWER</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">⚡</div>
+                        <div class="stat-label">CHRONO</div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <a href="urban-carbon-series.html" class="btn btn-glass">DISCOVER SERIES</a>
+                    <button class="btn btn-solid" onclick="event.stopPropagation(); addToFolio('008')">RESERVE ALLOCATION</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Series 009: Alchemy -->
+        <div class="series-card" id="alchemy" data-series="009" onclick="enterSeries('alchemy')">
+            <img class="series-bg" src="https://images.unsplash.com/photo-1549439602-43ebca2327af?q=80&w=1920&auto=format&fit=crop" alt="Alchemy">
+            <div class="series-content reveal">
+                <div class="series-number">SERIES 009</div>
+                <h2 class="series-title">ALCHEMY</h2>
+                <p class="series-tagline">Fluid form. Elemental power.</p>
+                <div class="series-stats">
+                    <div class="stat">
+                        <div class="stat-value">75</div>
+                        <div class="stat-label">PIECES</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">60h</div>
+                        <div class="stat-label">POWER</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">⚱️</div>
+                        <div class="stat-label">SKELETON</div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <a href="alchemy-series.html" class="btn btn-glass">DISCOVER SERIES</a>
+                    <button class="btn btn-solid" onclick="event.stopPropagation(); addToFolio('009')">RESERVE ALLOCATION</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophy">
+        <div class="philosophy-container">
+            <div class="philosophy-text reveal-left">
+                <h2>EXQUISITE. BOLD. UNEXPECTED.</h2>
+                <p class="drop-cap">We believe a watch should be a conversation starter, not just a timekeeper. Each piece is meticulously crafted to defy convention and celebrate individuality.</p>
+                <p>Our atelier in Geneva brings together master watchmakers and avant-garde designers, creating timepieces that bridge the gap between haute horlogerie and contemporary art. Every series is a limited edition narrative, a chapter in an ongoing exploration of what time can mean.</p>
+                <p>This is sculptural heritage for the modern innovator. For those who see watches not as accessories, but as extensions of their identity.</p>
+                <a href="timeline.html" class="btn btn-glass">EXPLORE OUR HERITAGE</a>
+            </div>
+            <div class="philosophy-image reveal-right">
+                <img src="https://images.unsplash.com/photo-1614164185128-e4ec85bf1f0c?q=80&w=1000&auto=format&fit=crop" alt="Watchmaking">
+                <div class="image-caption">ATELIER GENEVA • EST. 2024</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="drops">
+        <div class="drops-content">
+            <h2 class="reveal">THE NEXT CHAPTER ARRIVES SOON</h2>
+            <p class="reveal" style="color: #888; margin-bottom: 40px;">Secure your priority access to Series 010</p>
+            
+            <div class="countdown-container reveal">
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">DAYS</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">HOURS</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">MINUTES</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">SECONDS</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sneak-peek-grid">
+                <div class="sneak-card reveal" style="transition-delay: 0.1s;">
+                    <div class="sneak-blur floating"></div>
+                    <div class="sneak-label">SERIES 010</div>
+                    <div class="sneak-date">AUTUMN 2024</div>
+                </div>
+                <div class="sneak-card reveal" style="transition-delay: 0.2s;">
+                    <div class="sneak-blur floating" style="animation-delay: 0.5s;"></div>
+                    <div class="sneak-label">SERIES 011</div>
+                    <div class="sneak-date">WINTER 2024</div>
+                </div>
+                <div class="sneak-card reveal" style="transition-delay: 0.3s;">
+                    <div class="sneak-blur floating" style="animation-delay: 1s;"></div>
+                    <div class="sneak-label">SERIES 012</div>
+                    <div class="sneak-date">SPRING 2025</div>
+                </div>
+            </div>
+
+            <form class="notify-form reveal" onsubmit="handleNotify(event)">
+                <input type="email" placeholder="ENTER YOUR EMAIL" required class="interactable" style="padding: 15px; width: 300px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: #fff; font-family: var(--font-head);">
+                <button type="submit" class="btn btn-solid">NOTIFY ME</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="background: #000; padding: 60px 20px; display: flex; justify-content: space-around; flex-wrap: wrap; border-top: 1px solid #222;">
+        <div class="foot-col">
+            <h4 style="color: #888; margin-bottom: 20px;">EXPLORE</h4>
+            <a href="timeline.html" style="display: block; color: #fff; text-decoration: none; margin-bottom: 10px;">Timeline</a>
+            <a href="#" style="display: block; color: #fff; text-decoration: none; margin-bottom: 10px;">Journal</a>
+            <a href="boutiques.html" style="display: block; color: #fff; text-decoration: none; margin-bottom: 10px;">Boutiques</a>
+            <a href="vault.html" style="display: block; color: #fff; text-decoration: none; margin-bottom: 10px;">The Vault</a>
+        </div>
+        <div class="foot-col">
+            <h4 style="color: #888; margin-bottom: 20px;">CONNECT</h4>
+            <a href="#" style="display: block; color: #fff; text-decoration: none; margin-bottom: 10px;">Instagram</a>
+            <a href="#" style="display: block; color: #fff; text-decoration: none; margin-bottom: 10px;">Pinterest</a>
+            <a href="#" style="display: block; color: #fff; text-decoration: none; margin-bottom: 10px;">Contact</a>
+        </div>
+        <div class="foot-col">
+            <h4 style="color: #888; margin-bottom: 20px;">INSIDER ACCESS</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 10px; color: #aaa;">First access to new Series.</p>
+            <div style="display: flex;">
+                <input type="email" placeholder="Email" style="padding: 10px; border: none; outline: none; width: 150px; background: #111; color: #fff;">
+                <button class="btn btn-solid" style="padding: 10px 15px; font-size: 0.8rem;">JOIN</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/core.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/concierge.js"></script>
+    <script>
+        // Countdown timer
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 14); // 14 days from now
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        // Concierge functions
+        function toggleConcierge() {
+            document.getElementById('concierge-panel').classList.toggle('active');
+            if (window.NovusAudio) {
+                window.NovusAudio.playClick();
+            }
+        }
+
+        function handleConcierge(action) {
+            if (window.NovusAudio) {
+                window.NovusAudio.playClick();
+            }
+            
+            switch(action) {
+                case 'allocation':
+                    window.location.href = 'boutiques.html#allocations';
+                    break;
+                case 'boutique':
+                    window.location.href = 'boutiques.html#locations';
+                    break;
+                case 'commission':
+                    alert('A concierge will contact you within 24 hours to discuss your commission.');
+                    break;
+                case 'care':
+                    alert('Care instructions will be sent to your email.');
+                    break;
+                case 'vault':
+                    window.location.href = 'vault.html';
+                    break;
+            }
+            
+            toggleConcierge();
+        }
+
+        function enterSeries(series) {
+            window.NovusAudio.playTransition();
+            // Series-specific audio
+            switch(series) {
+                case 'celestial':
+                    window.NovusAudio.setAmbience('celestial');
+                    break;
+                case 'urban':
+                    window.NovusAudio.setAmbience('urban');
+                    break;
+                case 'alchemy':
+                    window.NovusAudio.setAmbience('alchemy');
+                    break;
+            }
+        }
+
+        function addToFolio(seriesId) {
+            // Add to cart functionality
+            const series = {
+                '007': { name: 'Series 007: CELESTIAL', price: 25000 },
+                '008': { name: 'Series 008: URBAN CARBON', price: 12500 },
+                '009': { name: 'Series 009: ALCHEMY', price: 18000 }
+            };
+            
+            const item = series[seriesId];
+            
+            // Check if cart exists in localStorage
+            let cart = JSON.parse(localStorage.getItem('novus-cart')) || [];
+            
+            // Check if already in cart
+            if (!cart.find(i => i.name === item.name)) {
+                cart.push(item);
+                localStorage.setItem('novus-cart', JSON.stringify(cart));
+                alert(`${item.name} added to your folio.`);
+                window.NovusAudio.playClick();
+            } else {
+                alert('This series is already in your folio.');
+            }
+        }
+
+        function handleNotify(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            // Store email for notifications
+            localStorage.setItem('novus-notify-email', email);
+            alert('Thank you. You will be notified when Series 010 is available.');
+            window.NovusAudio.playClick();
+        }
+    </script>
+</body>
+</html>
